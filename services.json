@@ -128,6 +128,13 @@
           "description": "输入需求生成可直接运行的单文件 HTML 页面（百炼微调模型）",
           "url": "https://wkeeli.cn/htmlgen/",
           "auth": true
+        },
+        {
+          "id": "colorsphere",
+          "name": "色球",
+          "description": "把图片颜色映射到 HSL 色球，分析配色的对比与统一",
+          "url": "https://wkeeli.cn/colorsphere/",
+          "auth": true
         }
       ]
     },
