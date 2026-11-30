@@ -128,13 +128,6 @@
           "description": "输入需求生成可直接运行的单文件 HTML 页面（百炼微调模型）",
           "url": "https://wkeeli.cn/htmlgen/",
           "auth": true
-        },
-        {
-          "id": "boss",
-          "name": "Boss 双账号登录",
-          "description": "Boss 直聘双账号扫码登录 · 扫码登录 / 账号切换",
-          "url": "https://wkeeli.cn/boss/",
-          "auth": true
         }
       ]
     },
