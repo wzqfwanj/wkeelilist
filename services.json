@@ -135,6 +135,13 @@
           "description": "把图片颜色映射到 HSL 色球，分析配色的对比与统一",
           "url": "https://wkeeli.cn/colorsphere/",
           "auth": true
+        },
+        {
+          "id": "archify",
+          "name": "Archify 架构图",
+          "description": "上传源码压缩包，生成可交互的模块依赖架构图",
+          "url": "https://wkeeli.cn/archify/",
+          "auth": true
         }
       ]
     },
