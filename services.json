@@ -123,13 +123,6 @@
           "auth": true
         },
         {
-          "id": "control",
-          "name": "手机控制台",
-          "description": "手机远程控制 · 电脑端控制台，手机配对后远程操作",
-          "url": "https://wkeeli.cn/control/",
-          "auth": true
-        },
-        {
           "id": "htmlgen",
           "name": "HTML 生成器",
           "description": "输入需求生成可直接运行的单文件 HTML 页面（百炼微调模型）",
