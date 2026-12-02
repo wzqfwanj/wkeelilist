@@ -142,6 +142,13 @@
           "description": "上传源码压缩包，生成可交互的模块依赖架构图",
           "url": "https://wkeeli.cn/archify/",
           "auth": true
+        },
+        {
+          "id": "daily",
+          "name": "日报",
+          "description": "日报系统 · 每天记录与回顾（Python + SQLite）",
+          "url": "https://wkeeli.cn/daily/",
+          "auth": true
         }
       ]
     },
