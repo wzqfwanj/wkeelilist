@@ -97,9 +97,9 @@
         {
           "id": "cloud",
           "name": "云浏览器",
-          "description": "通过网页远程操作本机 Edge 浏览器 · 需登录",
-          "url": "https://wkeeli.cn/cloud/",
-          "probe_url": "https://wkeeli.cn/cloud/api/health",
+          "description": "原生 Edge 桌面 · 通过网页远程操作本机桌面",
+          "url": "https://wkeeli.cn/screen/",
+          "probe_url": "https://wkeeli.cn/screen/",
           "auth": true
         },
         {
