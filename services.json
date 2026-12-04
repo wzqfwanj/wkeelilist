@@ -95,6 +95,14 @@
           "auth": true
         },
         {
+          "id": "cloud",
+          "name": "云浏览器",
+          "description": "通过网页远程操作本机 Edge 浏览器 · 需登录",
+          "url": "https://wkeeli.cn/cloud/",
+          "probe_url": "https://wkeeli.cn/cloud/api/health",
+          "auth": true
+        },
+        {
           "id": "paotui",
           "name": "跑腿",
           "description": "同城跑腿下单 · 美团跑腿地址 / 询价 / 比价 / 下单 / 查单",
