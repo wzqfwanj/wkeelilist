@@ -97,9 +97,9 @@
         {
           "id": "cloud",
           "name": "云浏览器",
-          "description": "原生 Edge 桌面 · 通过网页远程操作本机桌面",
-          "url": "https://wkeeli.cn/screen/",
-          "probe_url": "https://wkeeli.cn/screen/",
+          "description": "锁屏 / 原生桌面远程控制 · 需登录",
+          "url": "https://wkeeli.cn/vnc/",
+          "probe_url": "https://wkeeli.cn/vnc/vnc_lite.html",
           "auth": true
         },
         {
