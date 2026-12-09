@@ -164,6 +164,13 @@
           "description": "知识树 + AI 对话：截图或文字自动整理入库",
           "url": "https://wkeeli.cn/know/",
           "auth": true
+        },
+        {
+          "id": "hub",
+          "name": "DSH 互联",
+          "description": "DSH peer-link 平台 · 插件下载 / 双机注册与消息中继",
+          "url": "https://hub.wkeeli.cn/",
+          "auth": true
         }
       ]
     },
