@@ -157,6 +157,13 @@
           "description": "日报系统 · 每天记录与回顾（Python + SQLite）",
           "url": "https://wkeeli.cn/daily/",
           "auth": true
+        },
+        {
+          "id": "know",
+          "name": "知识体系",
+          "description": "知识树 + AI 对话：截图或文字自动整理入库",
+          "url": "https://wkeeli.cn/know/",
+          "auth": true
         }
       ]
     },
