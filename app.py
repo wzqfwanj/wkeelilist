@@ -167,16 +167,17 @@ def _read_ssh(host: str, port: int = 22) -> tuple[float, float, float, float]:
     return cpu_total, cpu_idle, mem_total, mem_available
 
 
-def _host_entry(host_id: str, label: str, addr: str, reader) -> dict:
+def _host_entry(host_id: str, label: str, addr: str, reader, location: str = "") -> dict:
     try:
         cpu_total, cpu_idle, mem_total, mem_available = reader()
     except Exception:
-        return {"id": host_id, "label": label, "addr": addr, "online": False}
+        return {"id": host_id, "label": label, "addr": addr, "location": location, "online": False}
 
     return {
         "id": host_id,
         "label": label,
         "addr": addr,
+        "location": location,
         "online": True,
         "cpu_percent": _cpu_percent(host_id, cpu_total, cpu_idle),
         "mem_percent": _mem_percent(mem_total, mem_available),
@@ -187,10 +188,10 @@ def _host_entry(host_id: str, label: str, addr: str, reader) -> dict:
 
 def refresh_hosts() -> None:
     specs = [
-        ("aliyun", "阿里云", "8.133.209.25", lambda: (*_read_local_cpu(), *_read_local_mem())),
-        ("dev", "dev", "180.76.180.249", _read_dev),
-        ("dev1", "dev1", DEV1_HOST, lambda: _read_ssh(DEV1_HOST)),
-        ("dev2", "dev2", DEV2_HOST, lambda: _read_ssh(DEV2_HOST, DEV2_PORT)),
+        ("aliyun", "阿里云", "8.133.209.25", lambda: (*_read_local_cpu(), *_read_local_mem()), "中国 · 上海"),
+        ("dev", "dev", "180.76.180.249", _read_dev, "中国 · 北京"),
+        ("dev1", "dev1", DEV1_HOST, lambda: _read_ssh(DEV1_HOST), "美国 · 新泽西"),
+        ("dev2", "dev2", DEV2_HOST, lambda: _read_ssh(DEV2_HOST, DEV2_PORT), "中国 · 杭州"),
     ]
     with ThreadPoolExecutor(max_workers=len(specs)) as pool:
         hosts = list(pool.map(lambda spec: _host_entry(*spec), specs))

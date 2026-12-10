@@ -53,6 +53,7 @@ onUnmounted(() => {
         <span class="host-name">{{ host.label }}</span>
         <span class="host-addr">{{ host.addr }}</span>
       </div>
+      <div v-if="host.location" class="host-loc">{{ host.location }}</div>
 
       <div class="metric">
         <div class="metric-row">
@@ -119,6 +120,13 @@ onUnmounted(() => {
   font-size: 10.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.host-loc {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10.5px;
+  opacity: 0.85;
 }
 
 .metric {
