@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import ssl
+import subprocess
 import threading
 import time
 import urllib.error
@@ -29,6 +30,10 @@ CHECK_INTERVAL = 60  # 探测间隔（秒）
 PROBE_TIMEOUT = 6  # 单个服务探测超时（秒）
 HOST_INTERVAL = 10  # 主机指标采样间隔（秒）
 DEV_METRICS_URL = "http://180.76.180.249:9100/metrics"  # dev 机 node_exporter
+DEV1_HOST = "45.77.151.231"
+DEV2_HOST = "8.149.65.2"
+DEV2_PORT = 52899
+SSH_METRICS_KEY = os.environ.get("SSH_METRICS_KEY", "/root/.ssh/id_metrics")
 TZ = timezone(timedelta(hours=8))  # Asia/Shanghai
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
@@ -126,6 +131,42 @@ def _read_dev() -> tuple[float, float, float, float]:
     return sum(cpu.values()), cpu.get("idle", 0.0) + cpu.get("iowait", 0.0), mem_total, mem_available
 
 
+def _read_ssh(host: str, port: int = 22) -> tuple[float, float, float, float]:
+    """通过 SSH 读取远程 /proc 指标（dev1 / dev2）。"""
+    command = "grep '^cpu ' /proc/stat; grep -E '^(MemTotal|MemAvailable):' /proc/meminfo"
+    result = subprocess.run(
+        [
+            "ssh", "-i", SSH_METRICS_KEY, "-p", str(port),
+            "-o", "BatchMode=yes",
+            "-o", "StrictHostKeyChecking=accept-new",
+            "-o", "ConnectTimeout=5",
+            "-o", "ServerAliveInterval=5",
+            f"root@{host}", command,
+        ],
+        capture_output=True,
+        text=True,
+        timeout=8,
+    )
+    if result.returncode != 0:
+        raise RuntimeError((result.stderr or "ssh failed").strip()[:200])
+
+    cpu_total = cpu_idle = None
+    mem_total = mem_available = None
+    for line in result.stdout.splitlines():
+        if line.startswith("cpu "):
+            values = [float(value) for value in line.split()[1:]]
+            if len(values) >= 5:
+                cpu_total = sum(values)
+                cpu_idle = values[3] + values[4]
+        elif line.startswith("MemTotal:"):
+            mem_total = float(line.split()[1]) * 1024
+        elif line.startswith("MemAvailable:"):
+            mem_available = float(line.split()[1]) * 1024
+    if cpu_total is None or cpu_idle is None or mem_total is None:
+        raise RuntimeError("ssh metrics parse failed")
+    return cpu_total, cpu_idle, mem_total, mem_available
+
+
 def _host_entry(host_id: str, label: str, addr: str, reader) -> dict:
     try:
         cpu_total, cpu_idle, mem_total, mem_available = reader()
@@ -145,10 +186,14 @@ def _host_entry(host_id: str, label: str, addr: str, reader) -> dict:
 
 
 def refresh_hosts() -> None:
-    hosts = [
-        _host_entry("aliyun", "阿里云", "8.133.209.25", lambda: (*_read_local_cpu(), *_read_local_mem())),
-        _host_entry("dev", "dev", "180.76.180.249", _read_dev),
+    specs = [
+        ("aliyun", "阿里云", "8.133.209.25", lambda: (*_read_local_cpu(), *_read_local_mem())),
+        ("dev", "dev", "180.76.180.249", _read_dev),
+        ("dev1", "dev1", DEV1_HOST, lambda: _read_ssh(DEV1_HOST)),
+        ("dev2", "dev2", f"{DEV2_HOST}:{DEV2_PORT}", lambda: _read_ssh(DEV2_HOST, DEV2_PORT)),
     ]
+    with ThreadPoolExecutor(max_workers=len(specs)) as pool:
+        hosts = list(pool.map(lambda spec: _host_entry(*spec), specs))
     with _host_lock:
         global _host_stats
         _host_stats = {
