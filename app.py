@@ -190,7 +190,7 @@ def refresh_hosts() -> None:
         ("aliyun", "阿里云", "8.133.209.25", lambda: (*_read_local_cpu(), *_read_local_mem())),
         ("dev", "dev", "180.76.180.249", _read_dev),
         ("dev1", "dev1", DEV1_HOST, lambda: _read_ssh(DEV1_HOST)),
-        ("dev2", "dev2", f"{DEV2_HOST}:{DEV2_PORT}", lambda: _read_ssh(DEV2_HOST, DEV2_PORT)),
+        ("dev2", "dev2", DEV2_HOST, lambda: _read_ssh(DEV2_HOST, DEV2_PORT)),
     ]
     with ThreadPoolExecutor(max_workers=len(specs)) as pool:
         hosts = list(pool.map(lambda spec: _host_entry(*spec), specs))
