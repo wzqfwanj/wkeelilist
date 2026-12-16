@@ -67,13 +67,6 @@
           "auth": true
         },
         {
-          "id": "pc2mb",
-          "name": "pc2mb",
-          "description": "浏览器远程控制本机 Windows 桌面 · 账号密码登录",
-          "url": "https://wkeeli.cn/pc2mb/",
-          "auth": true
-        },
-        {
           "id": "cloud",
           "name": "云浏览器",
           "description": "锁屏 / 原生桌面远程控制 · 需登录",
