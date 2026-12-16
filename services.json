@@ -25,12 +25,6 @@
           "url": "https://wkeeli.cn/yt/"
         },
         {
-          "id": "pdf2ppt",
-          "name": "PDF → PPTX",
-          "description": "PDF 转可编辑 PPTX · 文字 / 图片 / 图形 / 表格保留为原生对象",
-          "url": "https://wkeeli.cn/pdf2ppt/"
-        },
-        {
           "id": "supersys",
           "name": "supersys",
           "description": "个人每日系统 · 邮箱验证码登录",
@@ -57,13 +51,6 @@
           "name": "Architecture",
           "description": "极简架构图绘制工具 · 登录后使用",
           "url": "https://wkeeli.cn/arch/",
-          "auth": true
-        },
-        {
-          "id": "plan",
-          "name": "计划",
-          "description": "极简计划清单 · 一行一条，勾选即完成",
-          "url": "https://wkeeli.cn/plan/",
           "auth": true
         },
         {
