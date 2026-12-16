@@ -116,12 +116,6 @@
           "url": "https://wkeeli.cn/vgame/"
         },
         {
-          "id": "airplane",
-          "name": "Star Battle",
-          "description": "飞机大战射击小游戏",
-          "url": "https://wkeeli.cn/airplane/"
-        },
-        {
           "id": "gomoku",
           "name": "联机小游戏",
           "description": "五子棋 / 连连看 / 大富翁 · 创建房间联机对战",
