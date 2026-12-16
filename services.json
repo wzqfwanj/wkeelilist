@@ -38,13 +38,6 @@
           "auth": true
         },
         {
-          "id": "schedul",
-          "name": "Schedul",
-          "description": "极简黑白日程表 · 月历 / 当天事件 / 截图收纳",
-          "url": "https://wkeeli.cn/schedul/",
-          "auth": true
-        },
-        {
           "id": "superrecord",
           "name": "Superrecord",
           "description": "面试录制 · 浏览器分片录制上传 OSS，录制文件可回放 / 下载",
@@ -67,25 +60,11 @@
           "auth": true
         },
         {
-          "id": "review",
-          "name": "面试复盘",
-          "description": "面试录屏 → 双角色字幕 + 逐条分析 · 可导出 Markdown / SRT / JSON",
-          "url": "https://wkeeli.cn/review/",
-          "auth": true
-        },
-        {
           "id": "plan",
           "name": "计划",
           "description": "极简计划清单 · 一行一条，勾选即完成",
           "url": "https://wkeeli.cn/plan/",
           "auth": true
-        },
-        {
-          "id": "supernav",
-          "name": "SuperNav",
-          "description": "多段交通规划 · 公交 / 打车 / 驾车路线与费用估算",
-          "url": "https://wkeeli.cn/supernav/",
-          "hidden": true
         },
         {
           "id": "pc2mb",
@@ -107,13 +86,6 @@
           "name": "跑腿",
           "description": "同城跑腿下单 · 美团跑腿地址 / 询价 / 比价 / 下单 / 查单",
           "url": "https://wkeeli.cn/paotui/",
-          "auth": true
-        },
-        {
-          "id": "jobdeck",
-          "name": "JobDeck",
-          "description": "求职导航 · 求职常用 / 其余服务分层，状态与列表同源",
-          "url": "https://wkeeli.cn/job/",
           "auth": true
         },
         {
@@ -214,14 +186,6 @@
           "description": "Python 环境管理器 · Web 终端",
           "url": "https://wkeeli.cn/pyenv/",
           "auth": true
-        },
-        {
-          "id": "jd",
-          "name": "JD 分析",
-          "description": "岗位 JD 分析系统 · 截图提取岗位、联网调研公司",
-          "url": "https://wkeeli.cn/jd/",
-          "auth": true,
-          "hidden": true
         },
         {
           "id": "dsh",
