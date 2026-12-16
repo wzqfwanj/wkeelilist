@@ -24,7 +24,7 @@
 - **例外**：`/pc2mb/` 跳过全站认证，直接进入应用自带的账号密码登录页（避免同一服务登录两次）。
 - **改配置注意**：服务器上可能同时有其他会话/脚本在改 Caddyfile，替换凭据后务必再确认一次文件内容并 `caddy reload`，避免被旧快照覆盖。
 - **服务器本机请求免认证**：Caddy 用 `@not_local`（`not remote_ip 127.0.0.1 ::1 <服务器公网 IP> 10.0.0.0/8 172.16.0.0/12`）让本机发起的请求跳过认证，保证 `/lst/api/services` 的状态探测和 JobDeck 取数正常；外部访问仍需登录。
-- **应用内登录保留**：supersys、Schedul、计划、Supercut、pc2mb、vtodo 各自的登录页，以及 Architecture / 面试复盘的应用内 Basic Auth，会在站点登录后继续要求应用登录（个人数据敏感服务不放开）。
+- **应用内登录保留**：Schedul、计划、Supercut、pc2mb、vtodo 各自的登录页，以及 Architecture / 面试复盘的应用内 Basic Auth，会在站点登录后继续要求应用登录（个人数据敏感服务不放开）。
 - **子域名**：`dsh.wkeeli.cn`、`attu.wkeeli.cn`、`redis.wkeeli.cn` 仍各自独立认证。
 - 配置备份：服务器 `/etc/caddy/Caddyfile.bak-siteauth-*`；可复用片段见 [`deploy/Caddyfile.site-auth.snippet`](deploy/Caddyfile.site-auth.snippet)。
 

@@ -25,13 +25,6 @@
           "url": "https://wkeeli.cn/yt/"
         },
         {
-          "id": "supersys",
-          "name": "supersys",
-          "description": "个人每日系统 · 邮箱验证码登录",
-          "url": "https://wkeeli.cn/supersys/",
-          "auth": true
-        },
-        {
           "id": "superrecord",
           "name": "Superrecord",
           "description": "面试录制 · 浏览器分片录制上传 OSS，录制文件可回放 / 下载",
