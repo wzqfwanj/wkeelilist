@@ -90,13 +90,6 @@
           "auth": true
         },
         {
-          "id": "archify",
-          "name": "Archify 架构图",
-          "description": "上传源码压缩包，生成可交互的模块依赖架构图",
-          "url": "https://wkeeli.cn/archify/",
-          "auth": true
-        },
-        {
           "id": "know",
           "name": "知识体系",
           "description": "知识树 + AI 对话：截图或文字自动整理入库",
