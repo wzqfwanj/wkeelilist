@@ -85,7 +85,9 @@ def local_path_for(url: str, out_dir: str) -> str:
     path = parsed.path or "/"
     if path.endswith("/"):
         path = path + "index"
-    safe = path.lstrip("/").replace("..", "_")
+    safe = urllib.parse.unquote(path).lstrip("/").replace("..", "_")
+    # 文件名不含空格/百分号，避免 Caddy 二次解码把 %20 弄丢
+    safe = safe.replace(" ", "_").replace("%", "_").replace("[", "_").replace("]", "_")
     # 保留扩展名，非扩展名资源加后缀
     root, ext = os.path.splitext(safe)
     if not ext:
@@ -170,7 +172,32 @@ class Mirror:
                 return match.group(0).replace(raw, local)
             return match.group(0)
 
+        # 带转义括号的 url(...)（如 url(.../foo\(1\).png)）需要单独匹配
+        def rep_escaped(match: re.Match) -> str:
+            raw = match.group(1).strip().strip('"').strip("'")
+            unescaped = raw.replace("\\(", "(").replace("\\)", ")")
+            if unescaped.startswith("data:") or unescaped.startswith("#"):
+                return match.group(0)
+            absolute = urllib.parse.urljoin(base, unescaped)
+            local = self.asset(absolute)
+            if local:
+                # 用 URL 编码后的本地路径替换（括号编码为 %28 %29）
+                return match.group(0).replace(raw, local.replace("(", "%28").replace(")", "%29"))
+            return match.group(0)
+
         text = CSS_URL_RE.sub(rep, text)
+        def _escaped(match: re.Match) -> str:
+            inner = match.group(1)
+            if "\\(" not in inner and "\\)" not in inner:
+                return match.group(0)
+            return rep_escaped(match)
+        # 兜底：任何残留的外链 url(https://...)（含转义括号）直接替换为本地路径
+        def _ext_asset(match: re.Match, base_url: str) -> str:
+            raw = match.group(0).rstrip("\\")
+            local = self.asset(raw)
+            return local if local else match.group(0)
+        text = re.sub(r"url\(([^)]*\\[()][^)]*)\)", _escaped, text)
+        text = re.sub(r"https://cdn\.prod\.website-files\.com/[^)\\s]+", lambda m: _ext_asset(m, base), text)
         text = CSS_IMPORT_RE.sub(lambda m: m.group(0).replace(m.group(1), self.asset(urllib.parse.urljoin(base, m.group(1))) or m.group(1)), text)
         return text
 
@@ -276,6 +303,10 @@ class Mirror:
             return f'srcset={quote}{", ".join(parts)}{quote}'
 
         html = re.sub(r'srcset=(["\'])([^"\']+)\1', srcset_rewrite, html, flags=re.I)
+        # 4.5) 去掉 integrity 属性：本地化后原 SRI 会与本地文件不匹配导致资源被拒
+        html = re.sub(r'\s+integrity=["\'][^"\']*["\']', "", html, flags=re.I)
+        html = re.sub(r'\s+crossorigin=["\'][^"\']*["\']', "", html, flags=re.I)
+
         # 5) 去掉 canonical/alternate 指向原站
         html = re.sub(r'<link[^>]+rel="canonical"[^>]*>', "", html, flags=re.I)
         html = re.sub(r'<link[^>]+rel="alternate"[^>]*>', "", html, flags=re.I)
