@@ -103,12 +103,6 @@
       "label": "游戏",
       "services": [
         {
-          "id": "vgame",
-          "name": "vgame",
-          "description": "Heavenly Kingdom · 文字剧情游戏",
-          "url": "https://wkeeli.cn/vgame/"
-        },
-        {
           "id": "gomoku",
           "name": "联机小游戏",
           "description": "五子棋 / 连连看 / 大富翁 · 创建房间联机对战",
