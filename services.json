@@ -20,8 +20,8 @@
         },
         {
           "id": "yt",
-          "name": "视频总结",
-          "description": "视频字幕提取与内容总结（YouTube / B站）",
+          "name": "视频原文提取",
+          "description": "视频字幕/原文提取（YouTube / B站）· 字幕接口 /yt/api/transcript",
           "url": "https://wkeeli.cn/yt/"
         },
         {
@@ -95,6 +95,13 @@
           "description": "DSH peer-link 平台 · 插件下载 / 双机注册与消息中继",
           "url": "https://hub.wkeeli.cn/",
           "auth": true
+        },
+        {
+          "id": "langchain",
+          "name": "LangChain",
+          "description": "LangChain 官网镜像 · 开源 AI Agent 框架",
+          "url": "https://wkeeli.cn/langchain/",
+          "auth": true
         }
       ]
     },
@@ -159,12 +166,6 @@
           "name": "工具目录",
           "description": "Agent 工具目录 JSON · 按 call_url 发现并调用站内工具",
           "url": "https://wkeeli.cn/"
-        },
-        {
-          "id": "yt-mcp",
-          "name": "YT MCP",
-          "description": "YouTube 字幕 MCP 服务 · 供 Agent 调用",
-          "url": "https://wkeeli.cn/yt/mcp"
         },
         {
           "id": "pw",

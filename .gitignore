@@ -15,3 +15,6 @@ static/
 # 运行时生成：拖拽排序保存的顺序
 order.json
 order.json.tmp
+
+# LangChain 镜像抓取产物（重新抓取生成）
+tools/langchain-mirror/dist/
