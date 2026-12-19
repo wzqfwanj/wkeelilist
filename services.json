@@ -63,8 +63,8 @@
         },
         {
           "id": "phone",
-          "name": "手机模拟器",
-          "description": "网页版安卓手机模拟器 · 锁屏 / 桌面 / 计算器 / 备忘录",
+          "name": "云真机",
+          "description": "云真机 · 网页版安卓系统 · 锁屏 / 桌面 / 计算器 / 备忘录",
           "url": "https://wkeeli.cn/phone/",
           "auth": true
         },
